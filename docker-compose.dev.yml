@@ -1,0 +1,7 @@
+services:
+  open-webui:
+    environment:
+      # 开发环境：数据库保存在本机 Docker 卷 open-webui-data 中，不使用任何云数据库。
+      DATABASE_URL: sqlite:////app/backend/data/webui.db
+      ENV: dev
+    restart: 'no'

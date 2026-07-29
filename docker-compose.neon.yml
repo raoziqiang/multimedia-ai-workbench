@@ -1,0 +1,9 @@
+services:
+  open-webui:
+    environment:
+      # Defined in the local .env.neon file. Neon connection strings require TLS.
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env.neon before starting Open WebUI}
+      DATABASE_USER_ACTIVE_STATUS_UPDATE_INTERVAL: '300'
+      # 开发启动不下载约 500 MB 的本地嵌入模型；需要知识库/RAG 时再配置嵌入服务。
+      RAG_EMBEDDING_MODEL_AUTO_UPDATE: 'false'
+      RAG_RERANKING_MODEL_AUTO_UPDATE: 'false'

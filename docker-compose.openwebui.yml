@@ -1,0 +1,17 @@
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: medialens-open-webui
+    ports:
+      - "3000:8080"
+    volumes:
+      - open-webui-data:/app/backend/data
+    environment:
+      # 在此填入已有的 OpenAI 兼容模型服务，或在 WebUI 管理界面配置。
+      - OPENAI_API_BASE_URL=${OPENAI_API_BASE_URL:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      # Short, dismissible notice shown to every signed-in user.
+      - 'WEBUI_BANNERS=[{"id":"medialens-welcome-v1","type":"info","title":"MediaLens 已就绪","content":"上传多媒体文件并选择模型，即可开始分析。<br><small>测试环境：请勿上传敏感内容。</small>","dismissible":true,"timestamp":1780000000}]'
+    restart: unless-stopped
+volumes:
+  open-webui-data:

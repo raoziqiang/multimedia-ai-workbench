@@ -1,0 +1,6 @@
+services:
+  open-webui:
+    environment:
+      # Defined in a local .env.azure file or your deployment secret store.
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env.azure before starting Open WebUI}
+      DATABASE_USER_ACTIVE_STATUS_UPDATE_INTERVAL: '300'

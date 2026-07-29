@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediaLens · 多媒体 AI 分析工作台</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <nav><a class="brand" href="/">MediaLens<span>·</span></a><span class="status"><i></i> 本地工作台</span></nav>
+      <section class="hero"><p class="eyebrow">MULTIMODAL INTELLIGENCE</p><h1>让每一种媒体，<em>都有可追溯的洞察。</em></h1><p class="lead">图片、音频、视频、文档统一进入一个分析工作流。以 Open WebUI 的模型、RAG 与工具体系为底座设计。</p></section>
+      <section class="workbench">
+        <div class="panel intake">
+          <div class="panel-title"><span>01</span><h2>导入素材</h2></div>
+          <label class="dropzone" id="dropzone" for="fileInput"><input id="fileInput" type="file" accept="image/*,audio/*,video/*,.pdf,.doc,.docx,.ppt,.pptx,.txt,.md" /><div class="drop-icon">↥</div><strong>拖入媒体文件，或点击选择</strong><small>图片、音频、视频、PDF 与 Office 文档</small></label>
+          <div class="file-card hidden" id="fileCard"><div class="file-type" id="fileType">IMG</div><div><strong id="fileName">—</strong><small id="fileMeta">—</small></div><button id="clearFile" aria-label="移除文件">×</button></div>
+          <div class="preview hidden" id="preview"></div>
+        </div>
+        <div class="panel setup">
+          <div class="panel-title"><span>02</span><h2>选择任务</h2></div>
+          <div class="tasks" id="tasks">
+            <button class="task active" data-task="内容摘要">内容摘要</button><button class="task" data-task="实体与场景识别">实体与场景</button><button class="task" data-task="文字与版面提取">文字与版面</button><button class="task" data-task="时间线与关键片段">时间线</button><button class="task" data-task="风险与合规检查">风险检查</button><button class="task" data-task="情绪与语气分析">情绪语气</button>
+          </div>
+          <label class="question">你希望了解什么？<textarea id="question" placeholder="例如：总结会议中的决定、找出视频里提及预算的片段、识别图片中的安全隐患…"></textarea></label>
+          <button class="analyze" id="analyze" disabled><span>运行分析</span><b>→</b></button>
+          <p class="hint">图片可配置 OpenAI 兼容视觉模型进行真实推理；其他媒体类型通过 Open WebUI 工具管线接入。</p>
+        </div>
+      </section>
+      <section class="results hidden" id="results"><div class="result-head"><div><p class="eyebrow">ANALYSIS OUTPUT</p><h2>分析结果</h2></div><span id="modeBadge">演示模式</span></div><article><h3>概要</h3><p id="overview"></p></article><div class="result-grid"><article><h3>素材信息</h3><ul id="facts"></ul></article><article><h3>执行队列</h3><ol id="plan"></ol></article></div><aside id="nextStep"></aside></section>
+      <footer>Built as an independent workbench for <a href="https://github.com/open-webui/open-webui" target="_blank" rel="noreferrer">Open WebUI</a> · 保留 Open WebUI 许可与品牌要求</footer>
+    </main><script src="/app.js"></script>
+  </body>
+</html>
